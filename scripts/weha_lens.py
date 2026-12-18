@@ -153,6 +153,7 @@ def stack_chart(rows, avg, W=952, H=250):
         if i == n - 1: o.append(f'<rect x="{x0:.1f}" y="{y(k + t):.1f}" width="{w:.1f}" height="{base - y(k + t):.1f}" fill="url(#h)"/>')
         if base - y(k) >= 22: o.append(f'<text x="{x0 + w/2:.1f}" y="{(y(k) + base) / 2 + 7:.1f}" text-anchor="middle" font-size="19" font-weight="400" fill="#fff" stroke="{NAVY}" stroke-width="6" paint-order="stroke" stroke-linejoin="round">{vn(k)}</text>')
         if y(k) - y(k + t) >= 22: o.append(f'<text x="{x0 + w/2:.1f}" y="{(y(k) + y(k + t)) / 2 + 7:.1f}" text-anchor="middle" font-size="19" font-weight="400" fill="{INK}" stroke="{YEL}" stroke-width="6" paint-order="stroke" stroke-linejoin="round">{vn(t)}</text>')
+        elif t > 0: o.append(f'<text x="{x0 + w/2:.1f}" y="{y(k + t) - 6:.1f}" text-anchor="middle" font-size="19" font-weight="400" fill="{INK}">{vn(t)}</text>')
         o.append(f'<text x="{x0 + w/2:.1f}" y="{H-40}" text-anchor="middle" font-size="21" font-weight="{600 if i==n-1 else 400}" fill="{INK}">{dte}</text>')
         o.append(f'<text x="{x0 + w/2:.1f}" y="{H-12}" text-anchor="middle" font-size="23" font-weight="600" fill="{INK}">{vn(k + t)}</text>')
     o.append("</svg>")
