@@ -117,7 +117,7 @@ def main():
             truoc.append((d, (float(x["foreignBuyValue"]) - float(x["foreignSellValue"])) / 1e9))
     truoc.sort()
     f5 = [[ddmm(d), round(v, 1)] for d, v in truoc[-4:]] + [[ddmm(ngay), round(buy - sell, 1)]]
-    top = curl("/market-watch/v4/ForeignNetValue/top", {"group": "HOSE", "from": t0, "to": t0 + 86399})
+    top = curl("/market-watch/v4/ForeignNetValue/top", {"group": "HOSE", "timeFrame": "ONE_DAY", "from": t0, "to": t0 + 86399})
     ft = {"buy": [[x["symbol"], round(float(x["net"]) / 1e9, 1)] for x in top["netBuy"][:5]],
           "sell": [[x["symbol"], round(float(x["net"]) / 1e9, 1)] for x in top["netSell"][:5]]}
     if len(ft["buy"]) < 5 or len(ft["sell"]) < 5:
