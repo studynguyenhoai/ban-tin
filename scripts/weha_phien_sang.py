@@ -216,45 +216,47 @@ def cau_chu(d):
     return c
 
 
-def dam(s):
-    o = ""
-    for ch in s:
-        n = ord(ch)
-        o += chr(0x1D5D4 + n - 65) if "A" <= ch <= "Z" else chr(0x1D5EE + n - 97) if "a" <= ch <= "z" else chr(0x1D7EC + n - 48) if "0" <= ch <= "9" else ch
-    return o
+CHAO = ["Dạ em gửi anh chị tình hình phiên sáng nay ạ.",
+        "Em chào anh chị, em gửi bản tin phiên sáng nay ạ.",
+        "Dạ phiên sáng vừa xong, em gửi anh chị tóm tắt nhanh ạ.",
+        "Em gửi anh chị diễn biến thị trường sáng nay ạ.",
+        "Dạ em cập nhật nhanh phiên sáng cho anh chị ạ."]
+KET = "Anh chị cần trao đổi thêm thì nhắn Nguyễn Hoài ạ."
 
 
-def tin_nhan(d, thu_ngay):
-    D = lambda x, n=2: dam(dau(x, n))
-    S = lambda x, n=0: dam(so(x, n))
-    up = d["chg"] > 0
-    p = [f"{dam('MARKET LENS')} · Phiên sáng {thu_ngay}"]
-    s = (f"{dam('VN-Index')} tại 11:30 đạt {S(d['diem'], 2)} điểm ({D(d['chg'])} điểm, {D(d['pct'])}%), dao động {S(d['thap'], 2)}–{S(d['cao'], 2)} điểm. "
-         f"Khớp lệnh {dam('HOSE')} {S(d['khop_gt'])} tỷ đồng, {S(d['khop_kl'], 1)} triệu cổ phiếu.")
-    if "tk" in d:
-        r = (d["tk"][0][1] / d["tk"][-1][1] - 1) * 100
-        s += f" Gồm thỏa thuận đạt {S(d['tk'][0][1])} tỷ đồng, {'cao' if r > 0 else 'thấp'} hơn {S(abs(r), 1)}% so với bình quân 20 phiên cùng giờ."
-    p.append(s)
-    lk = lambda v: " và ".join(f"{dam(a)} ({D(x)})" for a, x in v[:2])
-    p.append(f"Độ rộng {dam('HOSE')}: {S(d['tang'])} mã tăng, {S(d['giam'])} mã giảm. " +
-             (f"{lk(d['keo'])} kéo chỉ số lên, {lk(d['de'])} đè xuống." if up else f"{lk(d['de'])} đè chỉ số, {lk(d['keo'])} kéo lên."))
-    s = ""
+def tin_nhan(d, ngay):
+    """Tin nhắn Zalo giọng tư vấn viên. Chỉ dùng số trong d (cùng bộ số với ảnh); thiếu số nào thì bỏ câu đó."""
+    pct, keo, de = d["pct"], d["keo"], d["de"]
+    diem = f"{so(d['diem'], 0)} điểm"
+    rong = f"HOSE có {d['tang']} mã tăng và {d['giam']} mã giảm"
+    if abs(pct) < .05:
+        s = f"VN-Index tạm dừng ở {diem}, gần như đi ngang so với hôm qua. {rong}"
+        if keo and de:
+            s += f", trong đó {keo[0][0]} kéo chỉ số lên nhiều nhất, còn {de[0][0]} kéo xuống nhiều nhất"
+    else:
+        len_ = pct > 0
+        s = f"VN-Index tạm dừng ở {diem}, {'tăng' if len_ else 'giảm'} {so(pct)}%. {rong}"
+        ma = [n for n, _ in (keo if len_ else de)[:2]]
+        if ma:
+            s += f", trong đó {' và '.join(ma)} kéo chỉ số {'lên' if len_ else 'xuống'} nhiều nhất"
+    doan = [CHAO[ngay.toordinal() % len(CHAO)], s + "."]
+
+    cau = []
+    if "tk" in d:                                  # so với trung bình 1 tháng cùng giờ, như trong ảnh
+        r = d["tk"][0][1] / d["tk"][-1][1] - 1
+        cau.append("Giao dịch sáng nay " + ("tương đương bình thường." if abs(r) < .05 else
+                                             f"{'cao' if r > 0 else 'thấp'} hơn bình thường."))
     if "ngoai" in d:
-        x, y = (d["ngoai_mua"], d["ngoai_ban"]) if d["ngoai"] > 0 else (d["ngoai_ban"], d["ngoai_mua"])
-        a, c = ("mua", "bán") if d["ngoai"] > 0 else ("bán", "mua")
-        s = (f"Khối ngoại {a} ròng {S(d['ngoai'], 1)} tỷ đồng, nhiều nhất {dam(x[0][0])} {S(x[0][1], 1)} tỷ, {dam(x[1][0])} {S(x[1][1], 1)} tỷ; "
-             f"{c} ròng {dam(y[0][0])} {S(y[0][1], 1)} tỷ.")
-    if "ps" in d:
-        q = d["ps"]
-        s += f" Phái sinh {dam('VN30F')}{q['ten'][5:]}: {S(q['gia'], 1)} ({D(q['pct'])}%), basis {D(q['basis'])}."
-    if s:
-        p.append(s.strip())
-    kq = f"→ VN-Index {'đi ngang' if abs(d['pct']) < .05 else 'tăng' if up else 'giảm'} với {d['giam']} mã giảm và {d['tang']} mã tăng"
-    if "tk" in d:
-        kq += f"; thanh khoản {'cao' if d['tk'][0][1] > d['tk'][-1][1] else 'thấp'} hơn bình quân 20 phiên cùng giờ"
-    if "ngoai" in d:
-        kq += f", khối ngoại {'mua' if d['ngoai'] > 0 else 'bán'} ròng"
-    return "\n\n".join(p + [kq + "."]) + "\n"
+        v = d["ngoai"]
+        if abs(v) < 1:
+            cau.append("Khối ngoại mua bán gần như cân bằng.")
+        else:
+            h, ds = ("mua", d["ngoai_mua"]) if v > 0 else ("bán", d["ngoai_ban"])
+            muc = " nhẹ" if abs(v) < 100 else " mạnh" if abs(v) >= 1000 else ""
+            cau.append(f"Khối ngoại {h} ròng{muc}, khoảng {so(v, 0)} tỷ" + (f", {h} nhiều nhất là {ds[0][0]}." if ds else "."))
+    if cau:
+        doan.append(" ".join(cau))
+    return "\n\n".join(doan + [KET]) + "\n"
 
 
 # ------------------------------------------------------------------ vẽ
@@ -438,7 +440,7 @@ def main():
     ngay = dt.date.fromisoformat(d["ngay"])
     thu_ngay = f"{THU[ngay.weekday()]}, {ngay:%d/%m/%Y}"
     c = cau_chu(d)
-    html, txt = trang(d, c, thu_ngay), tin_nhan(d, thu_ngay.replace(",", ""))
+    html, txt = trang(d, c, thu_ngay), tin_nhan(d, ngay)
     if a.html:
         open(a.html, "w", encoding="utf-8").write(html)
     kq = chup(html, a.png)
@@ -446,7 +448,7 @@ def main():
     for k, n in (("ngoai", "khối ngoại"), ("ps", "phái sinh"), ("tk", "thanh khoản")):
         if k not in d:
             canh_bao("thiếu mục " + n)
-    if len(txt) > 900:
+    if len(txt) > 500:
         canh_bao(f"tin nhắn dài {len(txt)} ký tự")
     print(f"ảnh {a.png} {os.path.getsize(a.png)} byte | tin nhắn {len(txt)} ký tự | khoảng cách khối nhỏ nhất {kq['cach']:.0f}px")
     if kq["cao"] > 1920 or kq["cach"] < 12 or kq["tran"]:
