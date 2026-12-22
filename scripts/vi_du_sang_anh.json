@@ -1,0 +1,424 @@
+{
+ "file_date": "2026-12-22",
+ "date_short": "Thứ Ba 22/12/2026",
+ "vni": {
+  "phien": "21/12",
+  "close": 1618.66,
+  "chg": -24.67,
+  "pct": -1.5,
+  "up": 63,
+  "flat": 40,
+  "down": 270,
+  "note": "<b>Ngân hàng</b> và <b>bất động sản</b> kéo chỉ số: VPB −4,30%, TCB −3,70%, VHM −3,60%.",
+  "series": [
+   [
+    "9/11",
+    1714.32
+   ],
+   [
+    "10/11",
+    1743.07
+   ],
+   [
+    "11/11",
+    1746.9
+   ],
+   [
+    "12/11",
+    1734.75
+   ],
+   [
+    "13/11",
+    1734.93
+   ],
+   [
+    "16/11",
+    1736.89
+   ],
+   [
+    "17/11",
+    1726.72
+   ],
+   [
+    "18/11",
+    1703.01
+   ],
+   [
+    "19/11",
+    1689.62
+   ],
+   [
+    "20/11",
+    1688.79
+   ],
+   [
+    "23/11",
+    1697.14
+   ],
+   [
+    "25/11",
+    1687.45
+   ],
+   [
+    "26/11",
+    1629.68
+   ],
+   [
+    "27/11",
+    1653.9
+   ],
+   [
+    "30/11",
+    1652.64
+   ],
+   [
+    "1/12",
+    1676.07
+   ],
+   [
+    "2/12",
+    1669.74
+   ],
+   [
+    "3/12",
+    1649.74
+   ],
+   [
+    "4/12",
+    1659.55
+   ],
+   [
+    "7/12",
+    1657.8
+   ],
+   [
+    "8/12",
+    1642.96
+   ],
+   [
+    "9/12",
+    1671.98
+   ],
+   [
+    "10/12",
+    1672.03
+   ],
+   [
+    "11/12",
+    1660.1
+   ],
+   [
+    "14/12",
+    1662.02
+   ],
+   [
+    "15/12",
+    1659.18
+   ],
+   [
+    "16/12",
+    1657.6
+   ],
+   [
+    "17/12",
+    1648.63
+   ],
+   [
+    "18/12",
+    1643.33
+   ],
+   [
+    "21/12",
+    1618.66
+   ]
+  ]
+ },
+ "world": [
+  [
+   "KOSPI",
+   2.72
+  ],
+  [
+   "Hang Seng",
+   0.95
+  ],
+  [
+   "S&amp;P 500",
+   0.66
+  ],
+  [
+   "Nasdaq",
+   0.52
+  ],
+  [
+   "Dow",
+   0.45
+  ],
+  [
+   "Vàng",
+   -0.89
+  ],
+  [
+   "Brent",
+   -1.46
+  ]
+ ],
+ "intl": [
+  {
+   "img": "ngan-hang-trung-uong",
+   "s": "-",
+   "name": "Fed",
+   "sub": "xác suất tăng lãi suất kỳ họp 27/1/2027",
+   "num": "84%",
+   "unit": "",
+   "desc": "Tăng 25 điểm cơ bản; lợi suất UST 10 năm 5,01%.",
+   "impact": "Áp lực tỷ giá và dòng vốn ngoại"
+  },
+  {
+   "img": "yen-nhat",
+   "s": "-",
+   "name": "BOJ",
+   "sub": "nâng lãi suất 25 điểm cơ bản lên",
+   "num": "1,50%",
+   "unit": "",
+   "desc": "Cao nhất kể từ 1995, tín hiệu tiếp tục thắt chặt.",
+   "bars": [
+    [
+     "Trước",
+     1.25,
+     "1,25%"
+    ],
+    [
+     "Nay",
+     1.5,
+     "1,50%"
+    ]
+   ]
+  },
+  {
+   "img": "chip",
+   "s": "o",
+   "name": "Thượng viện Mỹ",
+   "sub": "thông qua dự luật",
+   "num": "siết xuất khẩu chip",
+   "unit": "",
+   "desc": "tiên tiến và thiết bị sản xuất sang Trung Quốc."
+  }
+ ],
+ "dom": [
+  {
+   "img": "cang-container",
+   "s": "+",
+   "name": "Xuất nhập khẩu",
+   "sub": "2026 ước đạt kỷ lục",
+   "num": "1.255",
+   "unit": "tỷ USD",
+   "desc": "Tăng 34,9% so với năm trước.",
+   "impact": "Có lợi nhóm điện tử, cảng biển, logistics"
+  },
+  {
+   "img": "tieu-dung",
+   "s": "+",
+   "name": "CPI",
+   "sub": "tháng 11 so cùng kỳ",
+   "num": "3,14%",
+   "unit": "",
+   "desc": "Lạm phát lõi 3,68%.",
+   "bars": [
+    [
+     "Tháng 10",
+     5.09,
+     "5,09%"
+    ],
+    [
+     "Tháng 11",
+     3.14,
+     "3,14%"
+    ]
+   ]
+  },
+  {
+   "img": "hop-dong-tien",
+   "s": "o",
+   "name": "NHNN",
+   "sub": "hút ròng qua OMO tuần 14–18/12",
+   "num": "15.169",
+   "unit": "tỷ",
+   "desc": "Hoán đổi USD/VND tối đa 1 tỷ USD."
+  },
+  {
+   "img": "do-la",
+   "s": "-",
+   "name": "Vốn ngoại",
+   "sub": "rút ròng 11 tháng 2026",
+   "num": "5,34",
+   "unit": "tỷ USD",
+   "desc": "Dù FTSE Russell đã nâng hạng thị trường."
+  }
+ ],
+ "lead": {
+  "img": "nha-may-thep-cu",
+  "s": "-",
+  "name": "POM (Pomina)",
+  "title": "Bị thụ lý<br>đơn phá sản",
+  "desc": "Nợ vay phần lớn quá hạn.",
+  "chart_title": "Dư nợ tại các ngân hàng (tỷ đồng)",
+  "bars": [
+   [
+    "CTG",
+    3200,
+    "3.200"
+   ],
+   [
+    "BID",
+    1100,
+    "1.100"
+   ],
+   [
+    "VCB",
+    453,
+    "453"
+   ]
+  ]
+ },
+ "company": [
+  {
+   "img": "tau-dau",
+   "s": "+",
+   "name": "PVT",
+   "sub": "ước lợi nhuận trước thuế 2026",
+   "num": "3.000",
+   "unit": "tỷ",
+   "desc": "Tăng 81% cùng kỳ (115,17 triệu USD)."
+  },
+  {
+   "img": "cao-oc-ngan-hang",
+   "s": "+",
+   "name": "SHB",
+   "sub": "được duyệt tăng vốn điều lệ lên",
+   "num": "53.230",
+   "unit": "tỷ",
+   "desc": "Xin duyệt cổ tức 2025: 10% cổ phiếu, 6% tiền."
+  },
+  {
+   "img": "may-bay",
+   "s": "o",
+   "name": "VJC",
+   "sub": "giải quyết tranh chấp thuê máy bay, nhận",
+   "num": "14",
+   "unit": "máy bay",
+   "desc": "mới trong 2 tuần; thỏa thuận dưới 200 triệu USD."
+  },
+  {
+   "img": "thep-cuon",
+   "s": "+",
+   "name": "HSG",
+   "sub": "lấy ý kiến cổ đông mua lại tối đa",
+   "num": "100",
+   "unit": "triệu cp",
+   "desc": "Tương đương 12,4% vốn, để hỗ trợ giá."
+  },
+  {
+   "img": "hop-dong-tien",
+   "s": "+",
+   "name": "MBB",
+   "sub": "huy động vốn vay từ 32 định chế quốc tế",
+   "num": "1,175",
+   "unit": "tỷ USD",
+   "desc": "Trong năm 2026.",
+   "pos": "50% 85%"
+  },
+  {
+   "img": "xang-dau",
+   "s": "+",
+   "name": "OIL",
+   "sub": "ước doanh thu hợp nhất 2026 kỷ lục",
+   "num": "300.000",
+   "unit": "tỷ",
+   "desc": "Mạng lưới 1.124 cửa hàng xăng dầu."
+  }
+ ],
+ "cal": {
+  "week": "21–25/12",
+  "today": "22/12",
+  "days": [
+   [
+    "Thứ Hai",
+    "21/12"
+   ],
+   [
+    "Thứ Ba",
+    "22/12"
+   ],
+   [
+    "Thứ Tư",
+    "23/12"
+   ],
+   [
+    "Thứ Năm",
+    "24/12"
+   ],
+   [
+    "Thứ Sáu",
+    "25/12"
+   ]
+  ],
+  "items": [
+   [
+    "22/12",
+    "TMB",
+    "Tiền 241% · thưởng cổ phiếu 183%"
+   ],
+   [
+    "22/12",
+    "EME · BMI",
+    "Chi trả tiền 7% · 5%"
+   ],
+   [
+    "23/12",
+    "CCI · DM7",
+    "Chi trả tiền 6% · 15%"
+   ],
+   [
+    "23/12",
+    "VRG · CMG",
+    "Thưởng 23,5% · cổ tức cổ phiếu 10%"
+   ],
+   [
+    "24/12",
+    "DHG · TDB · A32",
+    "Chi trả tiền 60% · 15% · 10%"
+   ],
+   [
+    "24/12",
+    "DHC",
+    "Tiền 10% · thưởng cổ phiếu 10%"
+   ],
+   [
+    "25/12",
+    "VGT · CMD · ADP · SIV",
+    "Chi trả tiền 5% · 16% · 8% · 10%"
+   ],
+   [
+    "22/12",
+    "TVD",
+    "Họp ĐHĐCĐ bất thường"
+   ],
+   [
+    "23/12",
+    "CPH",
+    "Họp ĐHĐCĐ bất thường"
+   ],
+   [
+    "24/12",
+    "G36 · IRC",
+    "Họp ĐHĐCĐ bất thường"
+   ],
+   [
+    "25/12",
+    "ESL",
+    "Họp ĐHĐCĐ bất thường"
+   ]
+  ]
+ }
+}
